@@ -1,41 +1,41 @@
 package com.lukas.jobtracker;
 
-import com.lukas.jobtracker.dominio.Candidatura;
-import com.lukas.jobtracker.dominio.Empresa;
-import com.lukas.jobtracker.dominio.enums.TipoEntrevista;
+import com.lukas.jobtracker.domain.JobApplication;
+import com.lukas.jobtracker.domain.Company;
+import com.lukas.jobtracker.domain.enums.InterviewType;
 
 import java.time.LocalDate;
 
 public class Main {
 
     public static void main(String[] args) {
-        Empresa bradesco = new Empresa("Bradesco", "Brasil", "Osasco");
-        Empresa google = new Empresa("Google", "Suiça", "Zurique");
+        Company bradesco = new Company("Bradesco", "Brazil", "Osasco");
+        Company google = new Company("Google", "Switzerland", "Zurich");
 
-        LocalDate dataEnvioCEO = LocalDate.of(2026, 1, 15);
-        LocalDate dataEnvioDEV = LocalDate.of(2023, 12, 21);
-        LocalDate dataEnvioEstudante = LocalDate.of(2011, 2, 2);
+        LocalDate ceoSubmissionDate = LocalDate.of(2026, 1, 15);
+        LocalDate devSubmissionDate = LocalDate.of(2023, 12, 21);
+        LocalDate studentSubmissionDate = LocalDate.of(2011, 2, 2);
 
-        Candidatura candidaturaCEO = new Candidatura(bradesco, "CEO - Chief Executive Office", dataEnvioCEO);
-        Candidatura candidaturaDEV = new Candidatura(google, "FullStack Developer", dataEnvioDEV);
-        Candidatura candidaturaEstudante = new Candidatura(bradesco, "Estudante", dataEnvioEstudante);
+        JobApplication ceoApplication = new JobApplication(bradesco, "CEO - Chief Executive Officer", ceoSubmissionDate);
+        JobApplication devApplication = new JobApplication(google, "FullStack Developer", devSubmissionDate);
+        JobApplication studentApplication = new JobApplication(bradesco, "Student", studentSubmissionDate);
 
-        candidaturaEstudante.agendarEntrevista(dataEnvioEstudante, TipoEntrevista.FINAL);
+        studentApplication.scheduleInterview(studentSubmissionDate, InterviewType.FINAL);
 
-        candidaturaEstudante.registrarOferta();
+        studentApplication.recordOffer();
 
-        candidaturaDEV.registrarRecusa();
+        devApplication.recordRejection();
 
         try {
-            candidaturaDEV.agendarEntrevista(dataEnvioDEV, TipoEntrevista.FINAL);
+            devApplication.scheduleInterview(devSubmissionDate, InterviewType.FINAL);
         } catch (IllegalStateException illegalStateException) {
             System.out.println(illegalStateException.getMessage());
         }
 
-        candidaturaCEO.desistir();
+        ceoApplication.withdraw();
 
-        System.out.println(candidaturaEstudante);
-        System.out.println(candidaturaCEO);
-        System.out.println(candidaturaDEV);
+        System.out.println(studentApplication);
+        System.out.println(ceoApplication);
+        System.out.println(devApplication);
     }
 }
