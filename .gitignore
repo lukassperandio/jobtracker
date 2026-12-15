@@ -31,3 +31,6 @@ bin/
 
 ### Notas pessoais (fora do repositório) ###
 CLAUDE.md
+.idea/
+*.iml
+out/
