@@ -23,12 +23,6 @@ Each phase applies a new set of concepts, from plain Java to a full-stack applic
 | `ApplicationStatus` | `SENT`, `INTERVIEWING`, `OFFER`, `REJECTED`, `WITHDRAWN`. |
 | `InterviewType` | `HR`, `TECHNICAL`, `CULTURAL`, `FINAL`. |
 
-## Design decisions
-
-- The status only changes through methods like `scheduleInterview()` or `recordOffer()`, never through a setter. `OFFER`, `REJECTED` and `WITHDRAWN` are final: any further change throws `IllegalStateException`.
-- The `Interview` constructor is package-private, so interviews can only be created through `JobApplication.scheduleInterview(...)`.
-- `getInterviews()` returns an unmodifiable copy, so the internal list can't be changed from outside.
-
 ## How to run
 
 Requires JDK 21.
