@@ -16,6 +16,8 @@ public class JobApplication {
     private final LocalDate submissionDate;
     private ApplicationStatus status = ApplicationStatus.SENT;
     private final List<Interview> interviews = new ArrayList<>();
+    private final List<String> notes = new ArrayList<>();
+    private LocalDate reapplyDate;
 
     public JobApplication(Company company, String position, LocalDate submissionDate) {
         if(company == null) {
@@ -97,5 +99,46 @@ public class JobApplication {
                 ", status = " + status +
                 ", interviews = " + interviews.size() +
                 "}";
+    }
+
+    public List<String> getNotes() {
+        return List.copyOf(notes);
+    }
+
+    public void addNote(String note) {
+        if(note == null || note.isBlank()) {
+            throw new IllegalArgumentException("Note is required");
+        }
+        this.notes.add(note);
+    }
+
+    public LocalDate getReapplyDate() {
+        return reapplyDate;
+    }
+
+    public void scheduleReapplication(LocalDate date) {
+        if(status != ApplicationStatus.REJECTED){
+            throw new IllegalStateException("Only rejected applications can be rescheduled");
+        }
+        if(date == null) {
+            throw new IllegalArgumentException("Reapply date is required");
+        }
+        if(!date.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Reapply date must be in the future");
+        }
+        this.reapplyDate = date;
+    }
+
+    public boolean isReadyToReapply(LocalDate today){
+        if(today == null) {
+            throw new IllegalArgumentException("Today is required");
+        }
+        if(reapplyDate == null) {
+            return false;
+        }
+        if(!reapplyDate.isAfter(today)) {
+            return true;
+        }
+        return false;
     }
 }
