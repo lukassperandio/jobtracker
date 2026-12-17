@@ -5,6 +5,8 @@ import com.lukas.jobtracker.domain.Company;
 import com.lukas.jobtracker.domain.enums.InterviewType;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
 
@@ -28,32 +30,25 @@ public class Main {
 
         devApplication.recordRejection();
 
-        try {
-            devApplication.scheduleInterview(devSubmissionDate, InterviewType.FINAL);
-        } catch (IllegalStateException illegalStateException) {
-            System.out.println(illegalStateException.getMessage());
-        }
-
         ceoApplication.withdraw();
-
-        System.out.println(studentApplication);
-        System.out.println(ceoApplication);
-        System.out.println(devApplication);
 
         LocalDate reapplyDate = LocalDate.now().plusMonths(6);
 
         devApplication.scheduleReapplication(reapplyDate);
 
-        System.out.println(devApplication.isReadyToReapply(reapplyDate.minusDays(1)));
-        System.out.println(devApplication.isReadyToReapply(reapplyDate));
-        System.out.println(devApplication.isReadyToReapply(reapplyDate.plusDays(1)));
-
         JobApplication f1DriverApplication = new JobApplication(redBull, "F1 driver", f1DriverSubmissionDate);
 
-        try {
-            f1DriverApplication.scheduleReapplication(reapplyDate);
-        } catch (IllegalStateException illegalStateException) {
-            System.out.println(illegalStateException.getMessage());
-        }
+
+        List<JobApplication> jobApplications = new ArrayList<>();
+
+        jobApplications.add(studentApplication);
+        jobApplications.add(ceoApplication);
+        jobApplications.add(f1DriverApplication);
+        jobApplications.add(devApplication);
+
+        ConsoleMenu consoleMenu = new ConsoleMenu(jobApplications);
+
+        consoleMenu.start();
+
     }
 }
