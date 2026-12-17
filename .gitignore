@@ -30,7 +30,7 @@ bin/
 .DS_Store
 
 ### Notas pessoais (fora do repositório) ###
-CLAUDE.md
+.claude/
 .idea/
 *.iml
 out/
